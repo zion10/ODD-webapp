@@ -12,7 +12,7 @@ const monsters=[
 function App(){
 const[page,setPage]=useState('overview'),[klass,setKlass]=useState('Knight'),[stats,setStats]=useState({STR:30,AGI:20,VIT:20,INT:1,DEX:20,LUK:1}),[level,setLevel]=useState(70),[search,setSearch]=useState(''),[filter,setFilter]=useState('All'),[weapon,setWeapon]=useState(7),[safe,setSafe]=useState(4),[toast,setToast]=useState('');
 const title=nav.find(n=>n[0]===page)?.[2]||'Overview';
-const results=useMemo(()=>monsters.filter(m=>(filter==='All'||m.type===filter)&&m.name.toLowerCase().includes(search.toLowerCase())),[filter,search]);
+const results=useMemo(()=>monsters.filter(m=>(filter==='All'||m.type===filter)&&[m.name,m.map,m.element,m.drops,m.type].join(' ').toLowerCase().includes(search.toLowerCase())),[filter,search]);
 const notify=t=>{setToast(t);setTimeout(()=>setToast(''),2600)};
 const stat=(k,d)=>setStats(s=>({...s,[k]:Math.max(1,Math.min(99,s[k]+d))}));
 return <div className="shell"><aside className="sidebar"><div className="brand"><div className="crest">O<span>✦</span></div><div><b>OATH OF DOMINION</b><small>THE MIDGARD CHRONICLES</small></div></div><div className="online"><i/> COMPANION ONLINE <em>ALPHA</em></div>{['COMMAND','TOOLS','INTEL','COMMUNITY'].map(g=><div className="navgroup" key={g}><label>{g}</label>{nav.filter(n=>n[3]===g).map(n=><button key={n[0]} className={page===n[0]?'active':''} onClick={()=>setPage(n[0])}><span>{n[1]}</span>{n[2]}{n[0]==='mvp'&&<em>NEW</em>}</button>)}</div>)}<div className="sidefoot"><div className="guildmini"><b>OD</b><span>Oath of Dominion<small>Guild headquarters</small></span></div><small>MIDGARD HQ · BUILD 0.1.0</small></div></aside>
