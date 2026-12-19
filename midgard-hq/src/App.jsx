@@ -28,3 +28,5 @@ return <div className="shell"><aside className="sidebar"><div className="brand">
 }
 function Heading({eyebrow,title,desc}){return <div className="heading"><small className="kicker">{eyebrow}</small><h1>{title}</h1><p>{desc}</p></div>}
 function Note({children}){return <div className="note">ⓘ <span>{children}</span></div>}
+
+export default App;
